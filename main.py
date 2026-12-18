@@ -31,8 +31,9 @@ elif cruzou_baixo and r > 30:
     msg = f"🔴 VENDA EUR/USD\nEntrada: {preco:.5f}\nStop: {preco+0.0015:.5f}\nAlvo: {preco-0.0030:.5f}\nRSI: {r:.0f} | M5"
 
 if msg:
-    requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+   resp= requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
                   data={"chat_id": CHAT, "text": msg})
     print("Sinal enviado")
+    print(resp.status_code, resp.text)
 else:
     print(f"Sem sinal. Preco {preco:.5f} RSI {r:.0f}")
