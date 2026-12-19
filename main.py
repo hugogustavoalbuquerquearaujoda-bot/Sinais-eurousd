@@ -24,7 +24,7 @@ cruzou_cima = ema9.iloc[-2] <= ema21.iloc[-2] and ema9.iloc[-1] > ema21.iloc[-1]
 cruzou_baixo = ema9.iloc[-2] >= ema21.iloc[-2] and ema9.iloc[-1] < ema21.iloc[-1]
 r = float(rsi.iloc[-1])
 
-msg ="
+msg =""
 if cruzou_cima and r < 70:
     msg = f"🟢 COMPRA EUR/USD\nEntrada: {preco:.5f}\nStop: {preco-0.0015:.5f}\nAlvo: {preco+0.0030:.5f}\nRSI: {r:.0f} | M5"
 elif cruzou_baixo and r > 30:
